@@ -33,7 +33,7 @@ The button posts to `/ai-detector/check`: POST only, `use ai detector` permissio
 
 - Drupal 11.4 (Standard profile, SQLite), PHP 8.4, Chrome (headless), CKEditor 5 as bundled with Drupal, Full HTML format.
 - Live: button and bar, marks and hover card from a stub answer (the stub log showed the text and the `X-Api-Token` header), body, revisions and DB row unchanged after a check, route refusals (anonymous, no permission, no or wrong CSRF token, GET), one real API check.
-- PHPUnit kernel tests (no network, stubbed HTTP client): `cd web && ../vendor/bin/phpunit -c modules/contrib/ai_detector/phpunit.xml.dist modules/contrib/ai_detector/tests`.
+- PHPUnit kernel tests (no network, stubbed HTTP client): `cd web && ../vendor/bin/phpunit -c modules/contrib/ai_detector/phpunit.xml.dist --bootstrap core/tests/bootstrap.php modules/contrib/ai_detector/tests`.
 - Not tested: Drupal 10, MySQL/PostgreSQL, multilingual sites with a path prefix, other browsers, several CKEditor fields on one page.
 - The toolbar item sits in the "show more items" menu when the toolbar is full; the bar under the editor always has its own **Check for AI writing** button.
 
