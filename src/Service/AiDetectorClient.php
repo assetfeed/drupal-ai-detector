@@ -45,6 +45,11 @@ final class AiDetectorClient {
     if ($key === '') {
       return $this->failure(400, 'Enter the AssetFeed API key in the AI detector settings (Configuration, Content authoring).');
     }
+    $scheme = parse_url($endpoint, PHP_URL_SCHEME);
+    $host = parse_url($endpoint, PHP_URL_HOST);
+    if ($scheme !== 'https' && !($scheme === 'http' && in_array($host, ['localhost', '127.0.0.1', '[::1]'], TRUE))) {
+      return $this->failure(500, 'The AI detector endpoint must use https.');
+    }
 
     try {
       $response = $this->http->request('POST', $endpoint, [
@@ -56,6 +61,9 @@ final class AiDetectorClient {
         'json' => ['text' => $text],
         'http_errors' => FALSE,
         'timeout' => 60,
+        'connect_timeout' => 10,
+        // A redirect would carry the API key to another host.
+        'allow_redirects' => FALSE,
       ]);
       $status = $response->getStatusCode();
       $raw = (string) $response->getBody();
