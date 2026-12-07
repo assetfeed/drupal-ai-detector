@@ -1,0 +1,11 @@
+ai_detector_aiDetector:
+  ckeditor5:
+    plugins: [aiDetector.AiDetector]
+  drupal:
+    label: AI detector
+    library: ai_detector/ai_detector
+    admin_library: ai_detector/ai_detector.admin
+    toolbar_items:
+      checkAiWriting:
+        label: Check for AI writing
+    elements: false

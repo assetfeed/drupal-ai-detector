@@ -1,0 +1,7 @@
+use ai detector:
+  title: 'Check text for AI writing'
+  description: 'Send the text of an editor to the AI detector. Each check spends credits of the AssetFeed account in the settings.'
+administer ai detector:
+  title: 'Administer the AI detector'
+  description: 'Set the AssetFeed API key.'
+  restrict access: true

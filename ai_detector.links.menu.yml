@@ -1,0 +1,5 @@
+ai_detector.settings:
+  title: 'AI detector'
+  description: 'Set the AssetFeed API key for the AI writing check.'
+  route_name: ai_detector.settings
+  parent: system.admin_config_content

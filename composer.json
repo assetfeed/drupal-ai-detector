@@ -1,0 +1,19 @@
+{
+    "name": "assetfeed/drupal-ai-detector",
+    "description": "A CKEditor 5 button for Drupal that checks the text for AI-written passages with the AssetFeed AI content detector and marks them beside the text.",
+    "type": "drupal-module",
+    "license": "MIT",
+    "homepage": "https://github.com/assetfeed/drupal-ai-detector",
+    "keywords": ["drupal", "ckeditor5", "ai-detector", "ai-detection", "ai-content-detector"],
+    "require": {
+        "php": ">=8.3",
+        "ext-json": "*",
+        "drupal/core": "^10.3 || ^11"
+    },
+    "require-dev": {
+        "drupal/core-dev": "^10.3 || ^11"
+    },
+    "extra": {
+        "installer-name": "ai_detector"
+    }
+}

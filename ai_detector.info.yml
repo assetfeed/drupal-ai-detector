@@ -1,0 +1,8 @@
+name: AI Detector
+type: module
+description: 'A CKEditor 5 button that checks the text for AI writing with the AssetFeed AI content detector.'
+package: Content authoring
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - drupal:ckeditor5
+configure: ai_detector.settings

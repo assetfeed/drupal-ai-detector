@@ -1,0 +1,16 @@
+ai_detector.check:
+  path: '/ai-detector/check'
+  defaults:
+    _controller: '\Drupal\ai_detector\Controller\CheckController::check'
+  methods: [POST]
+  requirements:
+    _permission: 'use ai detector'
+    _csrf_request_header_token: 'TRUE'
+
+ai_detector.settings:
+  path: '/admin/config/content/ai-detector'
+  defaults:
+    _form: '\Drupal\ai_detector\Form\SettingsForm'
+    _title: 'AI detector'
+  requirements:
+    _permission: 'administer ai detector'

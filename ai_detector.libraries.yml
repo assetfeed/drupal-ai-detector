@@ -1,0 +1,11 @@
+ai_detector:
+  version: 0.1.0
+  js:
+    js/build/aiDetector.js: { minified: true }
+  dependencies:
+    - core/ckeditor5
+
+ai_detector.admin:
+  css:
+    theme:
+      css/admin.css: {}

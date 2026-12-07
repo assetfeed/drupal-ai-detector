@@ -1,0 +1,4 @@
+services:
+  ai_detector.client:
+    class: Drupal\ai_detector\Service\AiDetectorClient
+    arguments: ['@http_client', '@config.factory']
