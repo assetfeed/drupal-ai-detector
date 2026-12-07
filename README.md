@@ -21,21 +21,16 @@ Adds a check for AI writing to the CKEditor 5 toolbar, using the [AssetFeed AI c
 - A bar under the editor shows the AI share and has its own check button.
 - Marks: orange is likely AI, amber unsure, green likely human.
 - Checking leaves the body, revisions and undo history alone.
-- Your key is added on the server, so the browser never sees it.
+- Editor text is sent to api.assetfeed.com with your key. The key stays on the server and the plugin stores nothing.
 
 ## Tested
 
 - Run live on Drupal 11.4, PHP 8.4, Chrome, Full HTML format, against the real API.
 - Needs Drupal 10.3+ or 11 and PHP 8.3+. English only, 50 words minimum.
-- Not tried: Drupal 10, MySQL, PostgreSQL, path-prefix multilingual sites, other browsers.
-
-## Security
-
-`POST /ai-detector/check` only: needs the `use ai detector` permission and the `X-CSRF-Token` from `/session/token`.
 
 ## Links
 
-[Plans](https://assetfeed.com/pricing?utm_source=drupal-plugin&utm_medium=readme) · [Privacy policy](https://assetfeed.com/privacy-policy?utm_source=drupal-plugin&utm_medium=readme) · [API keys](https://assetfeed.com/api-keys?utm_source=drupal-plugin&utm_medium=readme)
+[Plans](https://assetfeed.com/pricing?utm_source=drupal-plugin&utm_medium=readme) · [Privacy policy](https://assetfeed.com/privacy-policy?utm_source=drupal-plugin&utm_medium=readme)
 
 ## Development
 
