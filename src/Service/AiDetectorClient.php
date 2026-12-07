@@ -38,13 +38,16 @@ final class AiDetectorClient {
     if (mb_strlen($text) > self::MAX_CHARS) {
       return $this->failure(413, 'The text is too long to check.');
     }
-    $key = (string) $this->configFactory->get('ai_detector.settings')->get('api_key');
+    $settings = $this->configFactory->get('ai_detector.settings');
+    $key = (string) $settings->get('api_key');
+    // Not in the form: only settings.php or config (self-hosted proxy, tests).
+    $endpoint = (string) ($settings->get('endpoint') ?: self::ENDPOINT);
     if ($key === '') {
       return $this->failure(400, 'Enter the AssetFeed API key in the AI detector settings (Configuration, Content authoring).');
     }
 
     try {
-      $response = $this->http->request('POST', self::ENDPOINT, [
+      $response = $this->http->request('POST', $endpoint, [
         'headers' => [
           'X-Api-Token' => $key,
           'Accept' => 'application/json',

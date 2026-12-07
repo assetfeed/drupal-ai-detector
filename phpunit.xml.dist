@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="../../../core/tests/bootstrap.php" colors="true" beStrictAboutTestsThatDoNotTestAnything="true">
+  <php>
+    <env name="SIMPLETEST_BASE_URL" value="http://127.0.0.1:8781"/>
+    <env name="SIMPLETEST_DB" value="sqlite://localhost/:memory:"/>
+  </php>
+  <testsuites>
+    <testsuite name="ai_detector">
+      <directory>tests/src</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

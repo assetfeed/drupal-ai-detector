@@ -5,3 +5,6 @@ ai_detector.settings:
     api_key:
       type: string
       label: 'AssetFeed API key'
+    endpoint:
+      type: string
+      label: 'API endpoint (leave empty for AssetFeed)'
